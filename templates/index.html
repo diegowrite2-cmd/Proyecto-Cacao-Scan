@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CacaoScan App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="tarjeta-contenedor">
+
+        <!-- Menú Lateral Desplegable -->
+        <nav id="sidebar-menu" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span>🍃</span>
+                    <strong>CacaoScan</strong>
+                </div>
+                <button id="btn-close-menu" class="btn-close-sidebar">✕</button>
+            </div>
+            <ul class="sidebar-links">
+                <li id="link-inicio" class="menu-item-active">🏠 Inicio</li>
+                <li id="link-analizar">📷 Analizar Cultivo</li>
+                <li id="link-perfil">👤 Mi Perfil</li>
+                <li id="link-logout" class="menu-logout">🚪 Cerrar Sesión</li>
+            </ul>
+        </nav>
+
+        <!-- Pantalla de Login -->
+        <section id="screen-login" class="active">
+            <div class="login-header">
+                <div class="login-logo">🍃</div>
+                <h1 class="login-brand">CacaoScan</h1>
+                <p class="login-tagline">Diagnóstico de Precisión para Cultivos de Cacao</p>
+            </div>
+            <div class="login-card">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>CORREO ELECTRÓNICO</label>
+                        <input type="email" placeholder="productor@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CONTRASEÑA</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                    <div class="divider-container">
+                        <div class="divider-line"></div>
+                        <div class="divider-circle"></div>
+                        <div class="divider-line"></div>
+                    </div>
+                    <button type="submit" class="btn-register-mock">Registrarse</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Pantalla de Dashboard Panel Principal -->
+        <section id="screen-dashboard">
+            <header class="dashboard-navbar">
+                <button class="nav-menu-btn btn-open-menu">☰</button>
+                <span class="nav-title">CacaoScan</span>
+                <button class="nav-profile-btn go-to-profile-avatar">👤</button>
+            </header>
+            
+            <div class="dashboard-body">
+                <h2 id="dashboard-welcome-title" class="welcome-text">¡Bienvenido, Carlos!</h2>
+                <p class="date-text">lunes, 6 de julio de 2026</p>
+                
+                <div id="btn-trigger-upload" class="banner-analizar">
+                    <div class="banner-left">
+                        <span class="camera-icon">📷</span>
+                    </div>
+                    <div class="banner-right">
+                        <h3>Analizar Cultivo</h3>
+                        <p>Toca para iniciar diagnóstico con IA</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span id="stat-total" class="stat-number num-black">0</span>
+                        <span class="stat-label">TOTAL ESCANEOS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span id="stat-alertas" class="stat-number num-orange">0</span>
+                        <span class="stat-label">ALERTAS ACTIVAS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span id="stat-sanos" class="stat-number num-green">0</span>
+                        <span class="stat-label">DIAGNÓSTICOS SANOS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span id="stat-criticos" class="stat-number num-red">0</span>
+                        <span class="stat-label">CASOS CRÍTICOS</span>
+                    </div>
+                </div>
+
+                <div class="historial-header-row">
+                    <h3>Historial</h3>
+                    <span id="historial-badge" class="badge-count">0 registros</span>
+                </div>
+
+                <div id="historial-empty" class="empty-state">
+                    <span class="search-big-icon">🔍</span>
+                    <p class="empty-title">Sin análisis registrados aún.</p>
+                    <p class="empty-subtitle">Realiza tu primer escaneo para comenzar.</p>
+                </div>
+
+                <div id="historial-list-container" class="historial-lista-real"></div>
+            </div>
+        </section>
+
+        <!-- Pantalla de Mi Perfil -->
+        <section id="screen-perfil">
+            <header class="dashboard-navbar">
+                <button class="nav-menu-btn btn-open-menu">☰</button>
+                <span class="nav-title">Mi Perfil</span>
+                <button class="nav-profile-btn go-to-dashboard-home">🏠</button>
+            </header>
+
+            <div class="profile-body">
+                <div class="profile-avatar-container">
+                    <div class="big-avatar">👤</div>
+                    <h2 id="txt-profile-header-name">Carlos</h2>
+                </div>
+
+                <div class="info-card">
+                    <h3>Información Personal</h3>
+                    <div class="input-group-profile">
+                        <label>NOMBRE COMPLETO</label>
+                        <input type="text" id="input-profile-fullname" value="Carlos Andrade Morales">
+                    </div>
+                    <div class="input-group-profile">
+                        <label>CORREO ELECTRÓNICO</label>
+                        <input type="email" value="carlos.andrade@cacaoscan.app" disabled>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla de Carga de Imagen -->
+        <section id="screen-carga">
+            <header class="dashboard-navbar">
+                <button class="nav-menu-btn btn-open-menu">☰</button>
+                <span class="nav-title">Clasificador</span>
+                <button class="nav-profile-btn go-to-dashboard-home">🏠</button>
+            </header>
+            <div class="padded-body">
+                <h1 class="main-title">Clasificador de Cacao</h1>
+                <div class="linea-decorativa"></div>
+                <p class="subtitle-text">Suba una imagen de la mazorca para iniciar el análisis fitosanitario.</p>
+                <form id="upload-form">
+                    <div class="zona-drop">
+                        <input type="file" id="file-input" accept="image/*" required>
+                        <label for="file-input" class="label-carga">
+                            <span class="icono-subir">📤</span>
+                            <strong>Arrastre una imagen aquí</strong>
+                            <span class="texto-clic">o haga clic para seleccionar</span>
+                            <span class="texto-formatos">JPG • PNG • WEBP</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-principal">Analizar</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Estado de Analisis Transicion -->
+        <section id="screen-transicion">
+            <div class="padded-body-centered">
+                <div class="loader-circle"></div>
+                <h2>Analizando imagen...</h2>
+                <p class="loading-subtext">Espere unos segundos mientras el algoritmo procesa la captura.</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="subpasos-container">
+                    <span>Preprocesamiento</span>
+                    <span>•</span>
+                    <span>Inferencia</span>
+                    <span>•</span>
+                    <span>Clasificando</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla de Resultados Finales -->
+        <section id="screen-resultados">
+            <div class="padded-body">
+                <p class="analisis-tag">ANÁLISIS FITOSANITARIO</p>
+                <h2 class="resultado-title">Resultado del Diagnóstico</h2>
+                
+                <div id="card-resultado" class="status-banner">
+                    <div class="status-left">
+                        <span class="status-label">ESTADO</span>
+                        <h3 id="txt-diagnostico">Cargando...</h3>
+                    </div>
+                    <div class="status-right">
+                        <span id="txt-confianza" class="percentage-value">0%</span>
+                        <span class="confianza-label">CONFIANZA</span>
+                    </div>
+                </div>
+
+                <div class="recomendaciones-container">
+                    <h4>RECOMENDACIÓN MIP</h4>
+                    <ul id="lista-mip" class="custom-numbered-list"></ul>
+                </div>
+
+                <div class="grid-metrics">
+                    <div class="metric-box">
+                        <span class="metric-label">MODELO</span>
+                        <span id="txt-modelo" class="metric-value">CNN v2.4</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">RESOLUCIÓN</span>
+                        <span id="txt-resolucion" class="metric-value">224 x 224 px</span>
+                    </div>
+                </div>
+
+                <button id="btn-regresar-dashboard" class="btn-otra-imagen">Volver al Panel</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
